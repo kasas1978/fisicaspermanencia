@@ -11,7 +11,24 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 
-<title>Calculadora Pruebas Permanencia</title>
+<title>Pruebas físicas de permanencia · Calculadora</title>
+<meta name="description" content="Calculadora no oficial de las pruebas físicas de permanencia: cada prueba puntúa de 0 a 5 según tu sexo y tus marcas.">
+<link rel="canonical" href="https://fisicas.appsfas.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apps FAS (no oficial)">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://fisicas.appsfas.com/">
+<meta property="og:title" content="Pruebas físicas de permanencia: calculadora">
+<meta property="og:description" content="Cada prueba puntúa de 0 a 5 según tu sexo y tus marcas (no oficial).">
+<meta property="og:image" content="https://fisicas.appsfas.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pruebas físicas de permanencia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pruebas físicas de permanencia: calculadora">
+<meta name="twitter:description" content="Cada prueba puntúa de 0 a 5 según tu sexo y tus marcas (no oficial).">
+<meta name="twitter:image" content="https://fisicas.appsfas.com/og.jpg">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
 <style>
 /* Layout: cabecera en degradado, tarjetas con filo naranja por prueba y total fijo abajo. Un solo aspecto oscuro, a propósito. */
@@ -76,6 +93,7 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--purple); ou
 .sub { margin: 4px 0 0; font-size: 0.95rem; }
 .sub em { color: var(--orange); font-style: normal; font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) { .band { transition: background 0.15s, color 0.15s; } }
+.xapp a{display:block;min-height:44px;padding:10px 12px;margin-top:8px;border-radius:10px;background:var(--field);border:1px solid var(--line);color:var(--ink);text-decoration:none}.xapp a b{display:block}.xapp a small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}.xapp button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--orange);color:#1b1330;border:0;font:inherit;font-weight:800;cursor:pointer}.xapp p{margin:6px 0 10px}
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -97,6 +115,7 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--purple); ou
   <div id="cards" style="display:flex;flex-direction:column;gap:16px"></div>
 
   <p class="note">Cada prueba puntúa de 0 a 5. Si una marca coincide con el límite entre dos tramos, puntúa en el tramo mejor.</p>
+  <div class="card xapp"><h2 class="head" style="margin:0;font-size:1rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--purple)">📲 Comparte la app</h2><p class="note" style="margin:0">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Pruebas de permanencia" data-text="Calculadora de las pruebas físicas de permanencia: puntúa cada prueba de 0 a 5. App no oficial." data-url="https://fisicas.appsfas.com/">↗ Compartir app</button><h2 class="head" style="margin:12px 0 0;font-size:1rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--purple)">Más apps para militares</h2><a href="https://tgcf.appsfas.com/"><b>🏃 Calculadora TGCF</b><small>Puntuación de las pruebas físicas por sexo y edad</small></a><a href="https://baremo.appsfas.com/"><b>📊 Baremo permanencia</b><small>Calcula tu puntuación del baremo de permanencia</small></a><a href="https://residencias.appsfas.com/"><b>🏖️ Residencias FAS</b><small>Precios, fechas y mapa de las residencias militares</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
   <p id="vis" class="note" hidden style="text-align:center;opacity:.85"></p>
 </div>
 
@@ -251,7 +270,7 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--purple); ou
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-09',items:['Al final de la página se ven, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada. Las visitas se cuentan de forma anónima, sin datos personales.','Al abrir la web sale un aviso de cómo instalar la app, hasta que la instales.']};
+  var NOV={id:'2026-12-08-v6',items:['Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','Al final de la página se ven, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada. Las visitas se cuentan de forma anónima, sin datos personales.','Al abrir la web sale un aviso de cómo instalar la app, hasta que la instales.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
@@ -300,6 +319,14 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--purple); ou
     g.src='https://kasas1978.goatcounter.com/count?p=instalacion-fisicas&t=Instalaci%C3%B3n%20Fisicas%20permanencia&e=true&rnd='+Date.now();
   }}catch(x){}
 })();
+</script>
+<script>
+/* Compartir app: menú nativo del móvil; si no existe, copia el enlace */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;
+  var u=b.getAttribute('data-url'),t=b.getAttribute('data-text'),n=b.getAttribute('data-title');
+  if(navigator.share){navigator.share({title:n,text:t,url:u}).catch(function(){});return}
+  var ok=function(){if(window.toast)window.toast('Enlace copiado. Ya puedes pegarlo donde quieras.','success',0,alert);else alert('Enlace copiado: '+u)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copia el enlace:',u)})}else prompt('Copia el enlace:',u)});
 </script>
 </body>
 </html>
